@@ -316,3 +316,12 @@ img { max-width: 100%; height: auto; display: block; }
   .rl-nav-donate svg { transition: transform 0.2s; }
   .rl-nav-donate:hover svg { transform: scale(1.18); }
 }
+
+/* Android Status Bar Safe Area Fix */
+html {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.rl-nav {
+  top: env(safe-area-inset-top, 0px);
+}

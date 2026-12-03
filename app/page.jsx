@@ -13,9 +13,9 @@ const TopRatedSection    = dynamic(() => import('@/components/home/TopRatedSecti
 const RecentPostsSection = dynamic(() => import('@/components/home/RecentPostsSection'));
 
 const STATS = [
-  { num: '2M+',  label: 'Total Views'    },
+  { num: '3M+',  label: 'Total Views'    },
   { num: '10+',  label: 'Train Reviews'  },
-  { num: '6.5K', label: 'Subscribers'    },
+  { num: '7.5K', label: 'Subscribers'    },
   { num: '7+',   label: 'Years On Track' },
 ];
 
