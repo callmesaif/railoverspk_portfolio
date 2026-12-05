@@ -28,13 +28,16 @@ export async function generateMetadata({ params }) {
     // Cover image must be an ABSOLUTE url for previews to work (WhatsApp/FB/Google)
     const imageUrl = r.coverImage?.startsWith('http')
       ? r.coverImage
-      : `${SITE_URL}/og-image.jpg`; // fallback to default OG image
+      : `${SITE_URL}/og-image.webp`;
 
-    const description = `${r.name} train scorecard. Route: ${r.route}${avg ? `. Overall rating: ${avg}/5${who}` : ''}. Expert review by RaiLoversPK — Pakistan Railways.`;
+    const routeText = r.route ? ` Route: ${r.route}.` : '';
+    const ratingText = avg ? ` Overall rating: ${avg}/5${who}.` : '';
+    const description = `${r.name} train review and scorecard.${routeText}${ratingText} Read the RaiLoversPK Pakistan Railways review.`.slice(0, 160);
 
     return {
-      title:       `${r.name} Review — RaiLoversPK`,
+      title:       `${r.name} Train Review | RaiLoversPK`,
       description,
+      keywords: [r.name, r.route, 'Pakistan train review', 'Pakistan Railways', 'train scorecard', 'RaiLoversPK'].filter(Boolean),
       alternates: { canonical: `${SITE_URL}/reviews/${id}` },
       openGraph: {
         title:       `${r.name} — RaiLoversPK Scorecard`,
