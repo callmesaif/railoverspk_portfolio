@@ -12,6 +12,6 @@ export const metadata = {
   },
 };
 
-export default function SectionLayout({ children }) {
-  return <>{children}</>;
+export default function LocomotivesLayout({ children }) {
+  return <section>{children}</section>;
 }
