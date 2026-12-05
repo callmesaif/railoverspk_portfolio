@@ -27,7 +27,7 @@ export async function GET(req) {
 
     // 2. Get latest 50 videos
     const plRes  = await fetch(
-      `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=${playlistId}&maxResults=50&key=${API_KEY}`
+      `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=${playlistId}&maxResults=25&key=${API_KEY}`
     );
     const plData = await plRes.json();
 
@@ -45,14 +45,14 @@ export async function GET(req) {
     const stData = await stRes.json();
 
     // 4. Build + filter (no Shorts, min 3 min)
+    const detailsById = new Map((stData.items || []).map(item => [item.id, item]));
     const videos = plData.items
       ?.map(item => {
         const id      = item.snippet?.resourceId?.videoId;
-        const details = stData.items?.find(s => s.id === id);
+        const details = detailsById.get(id);
         return {
           id,
           title:       item.snippet?.title,
-          description: item.snippet?.description,
           thumbnail:
             item.snippet?.thumbnails?.maxres?.url ||
             item.snippet?.thumbnails?.high?.url   ||
@@ -72,7 +72,9 @@ export async function GET(req) {
       .slice(0, 4);
 
     setCache('youtube_vlogs', videos, CACHE_TTL);
-    return NextResponse.json({ videos });
+    return NextResponse.json({ videos }, {
+      headers: { 'Cache-Control': 'public, s-maxage=900, stale-while-revalidate=3600' },
+    });
 
   } catch (error) {
     console.error('[/api/youtube]', error);
