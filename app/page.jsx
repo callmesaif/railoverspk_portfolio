@@ -6,6 +6,7 @@ import Nav from '@/components/Nav';
 import Ticker from '@/components/Ticker';
 import ServiceAlerts from '@/components/home/ServiceAlerts';
 import LazyOnView from '@/components/LazyOnView';
+import './home-v2.css';
 
 const LatestVlogsSection = dynamic(() => import('@/components/home/LatestVlogsSection'));
 const TopRatedSection = dynamic(() => import('@/components/home/TopRatedSection'));
