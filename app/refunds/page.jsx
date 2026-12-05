@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function RefundsPage() {
   return (
-    <main style={{ background: 'var(--bg)', color: 'var(--text)', minHeight: '100vh' }}>
+    <main className="rl-page-v2 page-refunds" style={{ background: 'var(--bg)', color: 'var(--text)', minHeight: '100vh' }}>
       <Nav />
 
       <div className="container" style={{ padding: '4rem 2.5rem 2rem' }}>
