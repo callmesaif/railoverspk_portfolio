@@ -79,7 +79,7 @@ export default function TrainsPage() {
   if (!mounted) return null;
 
   return (
-    <main style={{ background: 'var(--bg)', color: 'var(--text)', minHeight: '100vh' }}>
+    <main className="rl-page-v2 page-trains" style={{ background: 'var(--bg)', color: 'var(--text)', minHeight: '100vh' }}>
       <Nav />
 
       {/* Header */}
