@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import Nav from '@/components/Nav';
 import { db } from '@/lib/firebase';
-import { doc, getDoc, setDoc, serverTimestamp, collection, query, orderBy, limit, getDocs } from 'firebase/firestore';
+import { doc, getDoc, setDoc, serverTimestamp, collection, query, orderBy, limit, onSnapshot } from 'firebase/firestore';
 import {
   METHODS, PRESET_AMOUNTS, MIN_AMOUNT, SUPPORT_WHATSAPP,
   mergeSettings, isMethodConfigured, validateInput, buildDonation, monthKey, formatPKR, methodLabel,
@@ -71,18 +71,32 @@ export default function DonatePage() {
 
   useEffect(() => {
     let alive = true;
-    (async () => {
-      const [s, st, sup] = await Promise.allSettled([
-        getDoc(doc(db, 'site_settings', 'donation')),
-        getDoc(doc(db, 'site_settings', 'donation_stats')),
-        getDocs(query(collection(db, 'supporters'), orderBy('createdAt', 'desc'), limit(12))),
-      ]);
-      if (!alive) return;
-      setSettings(mergeSettings(s.status === 'fulfilled' && s.value.exists() ? s.value.data() : null));
-      if (st.status === 'fulfilled' && st.value.exists()) setRaised(Number(st.value.data()?.raised?.[monthKey()]) || 0);
-      if (sup.status === 'fulfilled') setSupporters(sup.value.docs.map(d => ({ id: d.id, ...d.data() })));
-    })();
-    return () => { alive = false; };
+
+    getDoc(doc(db, 'site_settings', 'donation'))
+      .then(s => {
+        if (alive) setSettings(mergeSettings(s.exists() ? s.data() : null));
+      })
+      .catch(() => {
+        if (alive) setSettings(mergeSettings(null));
+      });
+
+    // Keep the goal bar and supporter wall live while the page is open.
+    // Admin confirmation updates donation_stats/supporters; these listeners
+    // reflect those changes without requiring donors to refresh the page.
+    const stopStats = onSnapshot(doc(db, 'site_settings', 'donation_stats'), snap => {
+      setRaised(snap.exists() ? Number(snap.data()?.raised?.[monthKey()]) || 0 : 0);
+    });
+
+    const stopSupporters = onSnapshot(
+      query(collection(db, 'supporters'), orderBy('createdAt', 'desc'), limit(12)),
+      snap => setSupporters(snap.docs.map(d => ({ id: d.id, ...d.data() })))
+    );
+
+    return () => {
+      alive = false;
+      stopStats();
+      stopSupporters();
+    };
   }, []);
 
   const available = useMemo(() => (settings ? METHODS.filter(m => isMethodConfigured(settings, m.id)) : []), [settings]);
