@@ -54,7 +54,7 @@ export default function BlogPage() {
   const heroExcerpt = hero ? stripHtml(hero.content) : '';
 
   return (
-    <main style={{ background: 'var(--bg)', color: 'var(--text)', minHeight: '100vh' }}>
+    <main className="rl-page-v2 page-blogs" style={{ background: 'var(--bg)', color: 'var(--text)', minHeight: '100vh' }}>
       <Nav />
 
       {/* ── Header ───────────────────────────────── */}
