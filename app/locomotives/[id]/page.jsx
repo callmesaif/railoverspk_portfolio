@@ -11,17 +11,20 @@ export async function generateMetadata({ params }) {
     if (snap.exists()) {
       const l = snap.data();
       const imageUrl = l.coverImage?.startsWith('http') ? l.coverImage : `${SITE_URL}/og-image.jpg`;
-      const description = `${l.name} — ${l.model || 'locomotive'}${l.manufacturer ? ` by ${l.manufacturer}` : ''}. ${l.status === 'active' ? 'Currently active' : 'Retired'} in Pakistan Railways' fleet.`;
+      const statusText = l.status === 'active' ? 'Currently active in' : l.status === 'retired' ? 'A retired locomotive from' : 'A locomotive associated with';
+      const description = `${l.name} — ${l.model || 'Pakistan railway locomotive'}${l.manufacturer ? ` by ${l.manufacturer}` : ''}. ${statusText} Pakistan Railways. Explore its profile on RaiLoversPK.`.slice(0, 160);
 
       return {
-        title: `${l.name} — Locomotive Fleet | RaiLoversPK`,
+        title: `${l.name} Locomotive Profile | RaiLoversPK`,
         description,
+        keywords: [l.name, l.model, l.manufacturer, 'Pakistan Railways locomotive', 'locomotive specifications', 'RaiLoversPK'].filter(Boolean),
+        alternates: { canonical: `${SITE_URL}/locomotives/${id}` },
         openGraph: {
           title: `${l.name} — RaiLoversPK Fleet`,
           description,
           url: `${SITE_URL}/locomotives/${id}`,
           siteName: 'RaiLoversPK',
-          images: [{ url: imageUrl, width: 1200, height: 630, alt: l.name }],
+          images: [{ url: imageUrl, width: 1200, height: 630, alt: `${l.name} locomotive — RaiLoversPK` }],
         },
         twitter: {
           card: 'summary_large_image',
