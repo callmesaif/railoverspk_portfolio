@@ -13,24 +13,24 @@ const TAGS = [
 
 const TIMELINE = [
   {
-    year: '2019',
-    title: 'First vlog posted',
-    desc: 'Uploaded the first railway video — a raw ride on the Khyber Mail. 200 views. Kept going anyway.',
+    year: '15 JAN 2024',
+    title: 'RaiLoversPK officially takes shape',
+    desc: 'The RaiLoversPK YouTube channel was created, giving the railway passion a dedicated home and a place to share journeys, trains and railway moments with a growing audience.',
   },
   {
-    year: '2021',
-    title: 'Channel hits 10K subscribers',
-    desc: 'The Quetta night journey blew up, bringing the first real wave of audience. The brand took shape.',
-  },
-  {
-    year: '2023',
-    title: 'Launched RaiLoversPK.com',
-    desc: "Built the full Next.js + Firebase platform: train scorecards, live journey planner, dynamic offers — Pakistan's first railway review hub.",
+    year: '2024 — TODAY',
+    title: 'Taking railway stories beyond one platform',
+    desc: 'RaiLoversPK grew into a multi-platform creator presence, sharing railway videos, travel experiences, train encounters and railway technology with the railfan community.',
   },
   {
     year: '2026',
-    title: '6M+ views, 80+ reviews',
-    desc: 'Now Pakistan\'s most watched railway content creator. Still riding every route, still rating every train.',
+    title: 'Building TheRails.pk',
+    desc: 'The journey expanded from video storytelling into a dedicated digital railway platform, bringing together train reviews, locomotive information, railway stories and useful resources.',
+  },
+  {
+    year: '05 DEC 2026',
+    title: 'A connected railway platform',
+    desc: 'RaiLoversPK continues to document Pakistan Railways while developing TheRails.pk with a modern web experience and a native Android app project — with more journeys and features still ahead.',
   },
 ];
 
