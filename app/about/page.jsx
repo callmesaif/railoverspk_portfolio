@@ -41,7 +41,7 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <main style={{ background: 'var(--bg)', color: 'var(--text)' }}>
+    <main className="rl-page-v2 page-about" style={{ background: 'var(--bg)', color: 'var(--text)', minHeight: '100vh' }}>
       <Nav />
 
       {/* ── Hero split ───────────────────────────── */}
