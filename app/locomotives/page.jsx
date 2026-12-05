@@ -31,7 +31,7 @@ export default function LocomotivesPage() {
   }), [locos, search, statusFilter]);
 
   return (
-    <main style={{ background: 'var(--bg)', color: 'var(--text)', minHeight: '100vh' }}>
+    <main className="rl-page-v2 page-locomotives" style={{ background: 'var(--bg)', color: 'var(--text)', minHeight: '100vh' }}>
       <Nav />
 
       <div className="container" style={{ padding: '4rem 2.5rem 2rem' }}>
