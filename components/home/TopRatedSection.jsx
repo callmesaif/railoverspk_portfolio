@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { collection, query, where, getDocs } from 'firebase/firestore';
+import { collection, query, where, getDocs, limit } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import TrainLeaderboard from '@/components/TrainLeaderboard';
 
@@ -11,7 +11,7 @@ export default function TopRatedSection() {
   useEffect(() => {
     async function fetchReviews() {
       try {
-        const q = query(collection(db, 'reviews'), where('published', '==', true));
+        const q = query(collection(db, 'reviews'), where('published', '==', true), limit(40));
         const snap = await getDocs(q);
         setTopReviews(snap.docs.map(d => ({ id: d.id, ...d.data() })));
       } catch (e) {

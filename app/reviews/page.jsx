@@ -70,7 +70,7 @@ export default function ReviewsPage() {
   };
 
   return (
-    <main style={{ background: 'var(--bg)', color: 'var(--text)', minHeight: '100vh' }}>
+    <main className="rl-page-v2 page-reviews" style={{ background: 'var(--bg)', color: 'var(--text)', minHeight: '100vh' }}>
       <Nav />
 
       {/* Header */}

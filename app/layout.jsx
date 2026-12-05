@@ -1,4 +1,5 @@
 import './globals.css';
+import './site-v2.css';
 import Script from 'next/script';
 import Footer from '@/components/Footer';
 import { ThemeProvider } from '@/components/ThemeProvider';

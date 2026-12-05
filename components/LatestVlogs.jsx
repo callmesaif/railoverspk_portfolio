@@ -9,21 +9,26 @@ export default function LatestVlogs() {
   const [error,   setError]   = useState(false);
 
   useEffect(() => {
-    async function fetchVlogs() {
+    const controller = new AbortController();
+
+    async function loadVlogs() {
       try {
-        // Server-side API route — YouTube key is hidden & cached
-        const res  = await fetch('/api/youtube');
+        const res = await fetch('/api/youtube', { signal: controller.signal });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Failed to fetch');
         setVlogs(data.videos || []);
       } catch (err) {
-        console.error('YouTube fetch error:', err);
-        setError(true);
+        if (err.name !== 'AbortError') {
+          console.error('YouTube fetch error:', err);
+          setError(true);
+        }
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       }
     }
-    fetchVlogs();
+
+    loadVlogs();
+    return () => controller.abort();
   }, []);
 
   function getDurationInSeconds(iso) {

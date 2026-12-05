@@ -2,6 +2,8 @@
 const nextConfig = {
   // Automatically handles trailing slash removal globally without redirect loops
   trailingSlash: false,
+  poweredByHeader: false,
+  reactStrictMode: true,
 
   // ── Redirects — old URLs ko new pe bhejo ────────────────────────────
   async redirects() {
@@ -40,7 +42,11 @@ const nextConfig = {
 
   // ── Image optimization ──────────────────────────────────────────────
   images: {
-    formats: ['image/webp', 'image/avif'],
+    formats: ['image/avif', 'image/webp'],
+    // Include every quality used by next/image in the app (Next.js 16 allow-list).
+    qualities: [60, 75, 85],
+    deviceSizes: [360, 414, 640, 750, 828, 1080, 1200, 1920],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days
     remotePatterns: [
       { protocol: 'https', hostname: 'i.ytimg.com'                    },

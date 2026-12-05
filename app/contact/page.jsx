@@ -79,7 +79,7 @@ export default function ContactPage() {
   };
 
   return (
-    <main style={{ background: 'var(--bg)', color: 'var(--text)' }}>
+    <main className="rl-page-v2 page-contact" style={{ background: 'var(--bg)', color: 'var(--text)', minHeight: '100vh' }}>
       <Nav />
 
       <div className="container animate-in" style={{ padding: '4.5rem 2.5rem 3rem' }}>

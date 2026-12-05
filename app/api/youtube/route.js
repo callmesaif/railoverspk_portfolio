@@ -14,12 +14,13 @@ export async function GET(req) {
 
   // Serve from cache if available
   const cached = getCache('youtube_vlogs');
-  if (cached) return NextResponse.json({ videos: cached });
+  if (cached) return NextResponse.json({ videos: cached }, { headers: { 'Cache-Control': 'public, s-maxage=900, stale-while-revalidate=3600' } });
 
   try {
     // 1. Get uploads playlist ID
     const chRes  = await fetch(
-      `https://www.googleapis.com/youtube/v3/channels?part=contentDetails&id=${CHANNEL_ID}&key=${API_KEY}`
+      `https://www.googleapis.com/youtube/v3/channels?part=contentDetails&id=${CHANNEL_ID}&key=${API_KEY}`,
+      { next: { revalidate: 3600 } }
     );
     const chData = await chRes.json();
     const playlistId = chData.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;
@@ -27,7 +28,8 @@ export async function GET(req) {
 
     // 2. Get latest 50 videos
     const plRes  = await fetch(
-      `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=${playlistId}&maxResults=50&key=${API_KEY}`
+      `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=${playlistId}&maxResults=25&key=${API_KEY}`,
+      { next: { revalidate: 900 } }
     );
     const plData = await plRes.json();
 
@@ -36,23 +38,25 @@ export async function GET(req) {
       .filter(Boolean)
       .join(',');
 
-    if (!videoIds) return NextResponse.json({ videos: [] });
+    if (!videoIds) return NextResponse.json({ videos: [] }, { headers: { 'Cache-Control': 'public, s-maxage=900, stale-while-revalidate=3600' } });
 
     // 3. Get stats + duration
     const stRes  = await fetch(
-      `https://www.googleapis.com/youtube/v3/videos?part=statistics,contentDetails,snippet&id=${videoIds}&key=${API_KEY}`
+      `https://www.googleapis.com/youtube/v3/videos?part=statistics,contentDetails,snippet&id=${videoIds}&key=${API_KEY}`,
+      { next: { revalidate: 900 } }
     );
     const stData = await stRes.json();
 
     // 4. Build + filter (no Shorts, min 3 min)
+    // Keep this object literal on separate physical lines for the JS parser.
+    const detailsById = new Map((stData.items || []).map(item => [item.id, item]));
     const videos = plData.items
       ?.map(item => {
         const id      = item.snippet?.resourceId?.videoId;
-        const details = stData.items?.find(s => s.id === id);
+        const details = detailsById.get(id);
         return {
           id,
           title:       item.snippet?.title,
-          description: item.snippet?.description,
           thumbnail:
             item.snippet?.thumbnails?.maxres?.url ||
             item.snippet?.thumbnails?.high?.url   ||
@@ -60,19 +64,21 @@ export async function GET(req) {
           publishedAt: item.snippet?.publishedAt,
           views:       details?.statistics?.viewCount,
           duration:    details?.contentDetails?.duration,
+          isShort: /#shorts/i.test(item.snippet?.title || '') || /#shorts/i.test(item.snippet?.description || ''),
         };
       })
       .filter(v => {
         if (!v.id || !v.title) return false;
-        const isShort = /#shorts/i.test(v.title) || /#shorts/i.test(v.description || '');
-        const secs    = parseDuration(v.duration);
-        return !isShort && secs > 180; // 3 min+
+        const secs = parseDuration(v.duration);
+        return !v.isShort && secs > 180; // 3 min+
       })
       .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
       .slice(0, 4);
 
     setCache('youtube_vlogs', videos, CACHE_TTL);
-    return NextResponse.json({ videos });
+    return NextResponse.json({ videos }, {
+      headers: { 'Cache-Control': 'public, s-maxage=900, stale-while-revalidate=3600' },
+    });
 
   } catch (error) {
     console.error('[/api/youtube]', error);
