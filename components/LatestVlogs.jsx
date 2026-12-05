@@ -25,9 +25,20 @@ export default function LatestVlogs() {
       } finally {
         if (!controller.signal.aborted) setLoading(false);
       }
-      return () => controller.abort();
     }
-    const cleanupPromise = fetchVlogs();
+    const controller = new AbortController();
+    async function loadVlogs() {
+      try {
+        const res = await fetch('/api/youtube', { signal: controller.signal });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Failed to fetch');
+        setVlogs(data.videos || []);
+      } catch (err) {
+        if (err.name !== 'AbortError') { console.error('YouTube fetch error:', err); setError(true); }
+      } finally { if (!controller.signal.aborted) setLoading(false); }
+    }
+    loadVlogs();
+    return () => controller.abort();
   }, []);
 
   function getDurationInSeconds(iso) {
