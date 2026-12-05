@@ -19,7 +19,8 @@ export async function GET(req) {
   try {
     // 1. Get uploads playlist ID
     const chRes  = await fetch(
-      `https://www.googleapis.com/youtube/v3/channels?part=contentDetails&id=${CHANNEL_ID}&key=${API_KEY}`,\n      { next: { revalidate: 3600 } }
+      `https://www.googleapis.com/youtube/v3/channels?part=contentDetails&id=${CHANNEL_ID}&key=${API_KEY}`,
+      { next: { revalidate: 3600 } }
     );
     const chData = await chRes.json();
     const playlistId = chData.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;
@@ -27,7 +28,8 @@ export async function GET(req) {
 
     // 2. Get latest 50 videos
     const plRes  = await fetch(
-      `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=${playlistId}&maxResults=25&key=${API_KEY}`,\n      { next: { revalidate: 900 } }
+      `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=${playlistId}&maxResults=25&key=${API_KEY}`,
+      { next: { revalidate: 900 } }
     );
     const plData = await plRes.json();
 
@@ -40,7 +42,8 @@ export async function GET(req) {
 
     // 3. Get stats + duration
     const stRes  = await fetch(
-      `https://www.googleapis.com/youtube/v3/videos?part=statistics,contentDetails,snippet&id=${videoIds}&key=${API_KEY}`,\n      { next: { revalidate: 900 } }
+      `https://www.googleapis.com/youtube/v3/videos?part=statistics,contentDetails,snippet&id=${videoIds}&key=${API_KEY}`,
+      { next: { revalidate: 900 } }
     );
     const stData = await stRes.json();
 
