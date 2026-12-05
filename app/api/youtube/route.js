@@ -62,7 +62,8 @@ export async function GET(req) {
             item.snippet?.thumbnails?.medium?.url,
           publishedAt: item.snippet?.publishedAt,
           views:       details?.statistics?.viewCount,
-          duration:    details?.contentDetails?.duration,\n          isShort: /#shorts/i.test(item.snippet?.title || '') || /#shorts/i.test(item.snippet?.description || ''),
+          duration:    details?.contentDetails?.duration,
+          isShort: /#shorts/i.test(item.snippet?.title || '') || /#shorts/i.test(item.snippet?.description || ''),
         };
       })
       .filter(v => {
