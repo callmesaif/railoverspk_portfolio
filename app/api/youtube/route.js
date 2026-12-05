@@ -48,6 +48,7 @@ export async function GET(req) {
     const stData = await stRes.json();
 
     // 4. Build + filter (no Shorts, min 3 min)
+    // Keep this object literal on separate physical lines for the JS parser.
     const detailsById = new Map((stData.items || []).map(item => [item.id, item]));
     const videos = plData.items
       ?.map(item => {
