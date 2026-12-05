@@ -123,7 +123,7 @@ export default function DonatePage() {
 
   /* ── render ── */
   return (
-    <main style={{ background: 'var(--bg)', color: 'var(--text)', minHeight: '100vh' }}>
+    <main className="rl-page-v2 page-donate" style={{ background: 'var(--bg)', color: 'var(--text)', minHeight: '100vh' }}>
       <Nav />
       <div style={{ maxWidth: '760px', margin: '0 auto', padding: '3.5rem 1.25rem 5rem' }}>
 
