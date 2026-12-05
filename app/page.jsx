@@ -7,6 +7,27 @@ import ServiceAlerts from '@/components/home/ServiceAlerts';
 import LazyOnView from '@/components/LazyOnView';
 import './home-v2.css';
 
+export const metadata = {
+  title: 'RaiLoversPK | Pakistan Railways Reviews, Train Journeys & Locomotives',
+  description: 'Explore Pakistan Railways through independent train reviews, journey videos, locomotive profiles and railway stories from RaiLoversPK.',
+  alternates: { canonical: 'https://therails.pk/' },
+  keywords: ['Pakistan Railways', 'Pakistan train reviews', 'train journeys Pakistan', 'Pakistan railway locomotives', 'RaiLoversPK'],
+  openGraph: {
+    title: 'RaiLoversPK | Pakistan Railways Reviews & Journeys',
+    description: 'Independent railway stories, train reviews, journey videos and locomotive profiles from Pakistan.',
+    url: 'https://therails.pk/',
+    siteName: 'RaiLoversPK',
+    type: 'website',
+    images: [{ url: 'https://therails.pk/og-image.webp', width: 1200, height: 630, alt: 'RaiLoversPK — Pakistan railway journeys and reviews' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'RaiLoversPK | Pakistan Railways Reviews & Journeys',
+    description: 'Independent railway stories, train reviews, journey videos and locomotive profiles from Pakistan.',
+    images: ['https://therails.pk/og-image.webp'],
+  },
+};
+
 const LatestVlogsSection = dynamic(() => import('@/components/home/LatestVlogsSection'));
 const TopRatedSection = dynamic(() => import('@/components/home/TopRatedSection'));
 const RecentPostsSection = dynamic(() => import('@/components/home/RecentPostsSection'));
