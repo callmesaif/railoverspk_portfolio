@@ -11,3 +11,7 @@ export const metadata = {
     type: 'website',
   },
 };
+
+export default function SectionLayout({ children }) {
+  return <>{children}</>;
+}
