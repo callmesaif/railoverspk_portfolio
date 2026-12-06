@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Nav from '@/components/Nav';
 import ShareButton from '@/components/ShareButton';
 import Comments from '@/components/Comments';
+import BlogReactions from '@/components/BlogReactions';
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 
@@ -101,6 +102,8 @@ export default function BlogClient({ params }) {
         </div>
 
         <div style={DIVIDER} />
+
+        <BlogReactions postId={post.id} />
 
         {/* YouTube — lazy click-to-play (saves ~400KB on mobile) */}
         {videoId && (
