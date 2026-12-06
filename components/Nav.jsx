@@ -65,6 +65,10 @@ export default function Nav() {
       <nav className="rl-nav">
         {/* Logo — tap 5x to open admin */}
         <div
+          role="button"
+          tabIndex={0}
+          aria-label="RaiLoversPK home logo. Tap five times for admin access."
+          onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); handleLogoTap(); } }}
           onClick={handleLogoTap}
           style={{
             cursor: 'pointer',
@@ -102,7 +106,7 @@ export default function Nav() {
           <Link href="/contact" className="btn-primary rl-nav-cta" style={{ padding: '10px 18px', fontSize: '10px' }}>
             Get In Touch
           </Link>
-          <button onClick={() => setOpen(o => !o)} className="rl-hamburger" aria-label="Toggle menu">
+          <button type="button" onClick={() => setOpen(o => !o)} className="rl-hamburger" aria-label={open ? "Close navigation menu" : "Open navigation menu"} aria-expanded={open} aria-controls="rl-mobile-navigation">
             {open
               ? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
               : <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
@@ -114,7 +118,7 @@ export default function Nav() {
       {/* Mobile drawer */}
       {open && (
         <div className="rl-drawer-overlay" onClick={() => setOpen(false)}>
-          <div className="rl-drawer" onClick={e => e.stopPropagation()}>
+          <div id="rl-mobile-navigation" className="rl-drawer" role="dialog" aria-label="Mobile navigation" onClick={e => e.stopPropagation()}>
             {links.map(({ href, label }) => (
               <Link key={href} href={href}
                 className={`rl-drawer-link ${pathname === href ? 'rl-drawer-link-active' : ''}`}
