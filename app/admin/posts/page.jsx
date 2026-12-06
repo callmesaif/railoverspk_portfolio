@@ -32,8 +32,8 @@ export default function AdminPostsPage() {
   );
 
   return (
-    <main style={PAGE}>
-      <div style={HEADER}>
+    <main className="admin-posts-page" style={PAGE}>
+      <div className="admin-posts-header" style={HEADER}>
         <div>
           <div style={EYEBROW}>Content</div>
           <h1 style={HEADING}>Blog Posts</h1>
@@ -42,7 +42,7 @@ export default function AdminPostsPage() {
       </div>
 
       {/* Search */}
-      <div style={SEARCH_WRAP}>
+      <div className="admin-posts-search" style={SEARCH_WRAP}>
         <input
           value={search}
           onChange={e => setSearch(e.target.value)}
@@ -60,12 +60,12 @@ export default function AdminPostsPage() {
           <Link href="/admin/posts/new" style={{ color: '#1E90FF' }}>Create one →</Link>
         </div>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+        <div className="admin-posts-list" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
           {filtered.map(post => (
-            <div key={post.id} style={POST_CARD}>
+            <div key={post.id} className="admin-post-card" style={POST_CARD}>
               {/* Cover thumbnail */}
               {post.coverImage && (
-                <div style={{
+                <div className="admin-post-thumb" style={{
                   width: '80px', height: '60px', borderRadius: '10px',
                   overflow: 'hidden', flexShrink: 0, background: '#131320',
                 }}>
@@ -74,16 +74,16 @@ export default function AdminPostsPage() {
               )}
 
               {/* Info */}
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px', flexWrap: 'wrap' }}>
-                  <span style={{ fontSize: '14px', fontWeight: 700, color: '#fff' }}>
+              <div className="admin-post-info" style={{ flex: 1, minWidth: 0 }}>
+                <div className="admin-post-title-row" style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px', flexWrap: 'wrap' }}>
+                  <span className="admin-post-title" style={{ fontSize: '14px', fontWeight: 700, color: '#fff' }}>
                     {post.title || 'Untitled'}
                   </span>
                   <span style={post.published ? BADGE_LIVE : BADGE_DRAFT}>
                     {post.published ? 'Published' : 'Draft'}
                   </span>
                 </div>
-                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                <div className="admin-post-tags" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                   {(post.tags || []).map(t => (
                     <span key={t} style={TAG}>{t}</span>
                   ))}
@@ -96,7 +96,7 @@ export default function AdminPostsPage() {
               </div>
 
               {/* Actions */}
-              <div style={{ display: 'flex', gap: '8px', flexShrink: 0, alignItems: 'center' }}>
+              <div className="admin-post-actions" style={{ display: 'flex', gap: '8px', flexShrink: 0, alignItems: 'center' }}>
                 <button
                   onClick={() => togglePublish(post.id, post.published)}
                   style={post.published ? BTN_UNPUBLISH : BTN_PUBLISH}
