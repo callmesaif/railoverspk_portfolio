@@ -8,6 +8,58 @@ import BlogReactions from '@/components/BlogReactions';
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 
+
+const ALLOWED_HTML_TAGS = new Set(['P','BR','STRONG','B','EM','I','U','S','H2','H3','H4','UL','OL','LI','BLOCKQUOTE','CODE','PRE','HR','A','IMG','TABLE','THEAD','TBODY','TR','TH','TD']);
+
+function sanitizeBlogHtml(dirty) {
+  if (typeof window === 'undefined' || typeof dirty !== 'string') return '';
+  const parsed = new DOMParser().parseFromString(dirty, 'text/html');
+
+  const cleanNode = (node) => {
+    for (const child of [...node.childNodes]) {
+      if (child.nodeType === Node.COMMENT_NODE) { child.remove(); continue; }
+      if (child.nodeType !== Node.ELEMENT_NODE) continue;
+      if (!ALLOWED_HTML_TAGS.has(child.tagName)) {
+        if (['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','SVG','MATH','FORM','INPUT','VIDEO','AUDIO'].includes(child.tagName)) {
+          child.remove();
+        } else {
+          child.replaceWith(...child.childNodes);
+        }
+        continue;
+      }
+
+      const attrs = [...child.attributes];
+      for (const attr of attrs) {
+        const name = attr.name.toLowerCase();
+        if (child.tagName === 'A' && name === 'href') {
+          try {
+            const url = new URL(attr.value, window.location.origin);
+            if (!['http:', 'https:', 'mailto:'].includes(url.protocol)) child.removeAttribute(attr.name);
+          } catch { child.removeAttribute(attr.name); }
+        } else if (child.tagName === 'IMG' && name === 'src') {
+          try {
+            const url = new URL(attr.value, window.location.origin);
+            if (url.protocol !== 'https:') child.removeAttribute(attr.name);
+          } catch { child.removeAttribute(attr.name); }
+        } else if (!(
+          (child.tagName === 'A' && ['href','title'].includes(name)) ||
+          (child.tagName === 'IMG' && ['src','alt','title','width','height'].includes(name)) ||
+          (['TH','TD'].includes(child.tagName) && ['colspan','rowspan'].includes(name))
+        )) {
+          child.removeAttribute(attr.name);
+        }
+      }
+      if (child.tagName === 'A' && child.hasAttribute('href')) {
+        child.setAttribute('rel', 'nofollow noopener noreferrer');
+      }
+      cleanNode(child);
+    }
+  };
+
+  cleanNode(parsed.body);
+  return parsed.body.innerHTML;
+}
+
 function getYouTubeId(url) {
   if (!url) return null;
   const short = url.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/);
@@ -54,6 +106,7 @@ export default function BlogClient({ params }) {
 
   const videoId = getYouTubeId(post.videoUrl);
   const isHTML  = post.content?.trim().startsWith('<');
+  const safePostHtml = isHTML ? sanitizeBlogHtml(post.content) : '';
   const shareUrl = `https://therails.pk/blogs/${post.id}`;
 
   return (
@@ -145,7 +198,7 @@ export default function BlogClient({ params }) {
         {/* Content — HTML or plain text */}
         {isHTML ? (
           <>
-            <div className="rl-post-content" dangerouslySetInnerHTML={{ __html: post.content }} />
+            <div className="rl-post-content" dangerouslySetInnerHTML={{ __html: safePostHtml }} />
             <style>{`
               .rl-post-content { font-size: 15px; line-height: 1.85; color: rgba(255,255,255,0.75); }
               .rl-post-content p { margin-bottom: 1.1rem; }
