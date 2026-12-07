@@ -14,7 +14,7 @@ export async function GET(req) {
     if (cached) return ok(cached);
 
     const snap = await adminDb.collection('posts').doc(slug).get();
-    if (!snap.exists) return err('Post not found', 404);
+    if (!snap.exists || snap.data()?.published !== true) return err('Post not found', 404);
     const post = { id: snap.id, ...snap.data() };
     setCache(`post_${slug}`, post, 10 * 60_000);
     return ok(post);
