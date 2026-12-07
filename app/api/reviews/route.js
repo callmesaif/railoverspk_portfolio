@@ -11,7 +11,7 @@ export async function GET(req) {
     const cached = getCache(`review_${id}`);
     if (cached) return ok(cached);
     const snap = await adminDb.collection('reviews').doc(id).get();
-    if (!snap.exists) return err('Review not found', 404);
+    if (!snap.exists || snap.data()?.published !== true) return err('Review not found', 404);
     const review = { id: snap.id, ...snap.data() };
     setCache(`review_${id}`, review, 10 * 60_000);
     return ok(review);
