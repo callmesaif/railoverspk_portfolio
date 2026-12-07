@@ -17,10 +17,10 @@ export function AdminAuthProvider({ children }) {
 
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, (u) => {
-      setUser(u ?? null);
-      if (!u && pathname !== '/admin/login') {
-        router.replace('/admin/login');
-      }
+      const allowedUids = (process.env.NEXT_PUBLIC_ADMIN_UIDS || '').split(',').map((uid) => uid.trim()).filter(Boolean);
+      const isAdmin = Boolean(u && allowedUids.length > 0 && allowedUids.includes(u.uid));
+      setUser(isAdmin ? u : null);
+      if (!isAdmin && pathname !== '/admin/login') router.replace('/admin/login');
     });
     return unsub;
   }, [pathname, router]);
