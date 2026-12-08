@@ -2,7 +2,7 @@ import Nav from '@/components/Nav';
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Pakistan Railways Refund Policy — Ticket Cancellation Guide | RaiLoversPK',
+  title: 'Pakistan Railways Refund & Cancellation Policy | RaiLoversPK',
   description: 'Official Pakistan Railways ticket refund and cancellation policy — deduction slabs for POS counter and online/RABTA tickets, verified against official PR circular.',
 };
 
