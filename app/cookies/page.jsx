@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 export const metadata = {
   title: 'Cookie Policy — RaiLoversPK',
-  description: 'Learn how RaiLoversPK uses essential storage and optional analytics technologies, and how to manage your preferences.',
+  description: 'Learn how RaiLoversPK uses essential storage, analytics and advertising technologies, and how to manage your preferences.',
 };
 
 const LAST_UPDATED = 'December 8, 2026';
@@ -41,15 +41,15 @@ export default function CookiesPage() {
           <ul style={listStyle}>
             <li><strong>Essential preferences:</strong> We use browser local storage to remember your selected light/dark theme and your cookie-consent choices. These preferences help the site remember settings you have requested.</li>
             <li><strong>Analytics — optional:</strong> If you accept analytics, we load Google Analytics (measurement ID G-W5QBJSXND1), Vercel Speed Insights, and our first-party page-view counter. These help us understand visits and site performance.</li>
-            <li><strong>Marketing:</strong> We do not currently intentionally set advertising or marketing cookies through our own site.</li>
+            <li><strong>Advertising — optional:</strong> If you enable marketing in Cookie Settings, we load Google AdSense (publisher ID ca-pub-8566339481152239). Google and its partners may use cookies or similar technologies to serve, personalize, limit, and measure ads, subject to your settings and applicable Google policies.</li>
             <li><strong>Third-party links and media:</strong> Our pages may link to YouTube and other third-party websites. Opening those sites means their own privacy and cookie practices apply. We currently link to YouTube videos rather than automatically embedding a YouTube player on the homepage.</li>
           </ul>
         </Section>
         <Section title="4. Your choices">
-          Essential preferences are used to remember basic site settings. Optional analytics are off unless you choose to accept them. You can select “Accept all”, “Reject optional” or “Customize” in the consent notice. You can change your choice later using the “Cookie settings” control in the site footer. Rejecting analytics does not prevent you from using the website.
+          Essential preferences are used to remember basic site settings. Optional analytics and advertising are off unless you separately choose to enable them. You can select “Accept all”, “Reject optional” or “Customize” in the consent notice. You can change your choice later using the “Cookie settings” control in the site footer. Rejecting analytics does not prevent you from using the website.
         </Section>
         <Section title="5. Third-party providers">
-          When analytics are enabled, Google Analytics is provided by Google and Vercel Speed Insights is provided by Vercel. Those providers may process technical and usage information under their own terms and privacy documentation. Please review the providers’ policies for further details: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)' }}>Google Privacy Policy</a> and <a href="https://vercel.com/docs/speed-insights" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)' }}>Vercel Speed Insights documentation</a>.
+          When analytics are enabled, Google Analytics is provided by Google and Vercel Speed Insights is provided by Vercel. When advertising is enabled, Google AdSense is provided by Google. These providers may process technical and usage information under their own terms and privacy documentation. Please review the providers’ policies for further details: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)' }}>Google Privacy Policy</a>, <a href="https://www.google.com/adsense/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)' }}>Google AdSense</a>, and <a href="https://vercel.com/docs/speed-insights" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)' }}>Vercel Speed Insights documentation</a>.
         </Section>
         <Section title="6. How long choices are remembered">
           Your cookie preference is saved in this browser’s local storage until you clear browser data or change your selection. If we materially change the technologies or purposes described here, we may ask you to review your choices again.
