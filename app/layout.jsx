@@ -1,12 +1,12 @@
 import './globals.css';
 import './site-v2.css';
-import Script from 'next/script';
 import Footer from '@/components/Footer';
 import { ThemeProvider } from '@/components/ThemeProvider';
-import { SpeedInsights } from "@vercel/speed-insights/next"
 import WhatsAppChat from '@/components/WhatsAppChat';
 import CopyProtection from '@/components/CopyProtection';
 import PageTracker from '@/components/PageTracker';
+import CookieConsent from '@/components/CookieConsent';
+import ConsentAnalytics from '@/components/ConsentAnalytics';
 
 
 /* Fonts live in /public/fonts. The "Fallback" faces are Arial resized to match each font's metrics,
@@ -68,25 +68,13 @@ export default function RootLayout({ children }) {
         <link rel="preload" href="/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <style dangerouslySetInnerHTML={{ __html: FONT_CSS }} />
 
-        {/* ── Google Analytics ───────────────────────────────────── */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-W5QBJSXND1"
-          strategy="afterInteractive"
-        />
-        <Script id="ga-init" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-W5QBJSXND1', { page_path: window.location.pathname });
-          `}
-        </Script>
       </head>
       <body style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
         <ThemeProvider>
           <div style={{ flex: 1 }}>{children}</div>
           <Footer />
-          <SpeedInsights />
+          <ConsentAnalytics />
+          <CookieConsent />
           <WhatsAppChat />
           <CopyProtection />
           <PageTracker />

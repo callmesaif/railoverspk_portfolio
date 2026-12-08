@@ -325,3 +325,40 @@ html {
 .rl-nav {
   top: env(safe-area-inset-top, 0px);
 }
+
+/* ════════════════════════════════════════════
+   COOKIE CONSENT
+════════════════════════════════════════════ */
+.rl-cookie-layer {
+  position: fixed; inset: auto 0 0; z-index: 1000;
+  display: flex; justify-content: center; padding: 1rem;
+  pointer-events: none;
+}
+.rl-cookie-card {
+  width: min(100%, 680px); pointer-events: auto;
+  background: #101018; color: #fff; border: 1px solid rgba(255,255,255,.14);
+  border-radius: 18px; padding: 1.35rem; box-shadow: 0 18px 70px rgba(0,0,0,.55);
+}
+.rl-cookie-eyebrow { display:flex; align-items:center; gap:8px; color:#60a5fa; font-size:9px; font-weight:900; letter-spacing:.2em; }
+.rl-cookie-eyebrow span { width:7px; height:7px; border-radius:50%; background:#1e90ff; }
+.rl-cookie-card h2 { margin:.65rem 0 .45rem; font-size:1.35rem; font-weight:800; letter-spacing:-.03em; }
+.rl-cookie-card p { color:rgba(255,255,255,.65); font-size:12px; line-height:1.7; }
+.rl-cookie-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:1rem; }
+.rl-cookie-btn { border-radius:999px; padding:10px 15px; font-size:10px; font-weight:800; letter-spacing:.07em; cursor:pointer; border:1px solid rgba(255,255,255,.2); }
+.rl-cookie-btn.primary { background:#1e90ff; border-color:#1e90ff; color:#fff; }
+.rl-cookie-btn.secondary { background:transparent; color:#fff; }
+.rl-cookie-btn:focus-visible, .rl-cookie-links a:focus-visible { outline:2px solid #60a5fa; outline-offset:3px; }
+.rl-cookie-links { display:flex; gap:16px; margin-top:.9rem; }
+.rl-cookie-links a { color:rgba(255,255,255,.58); font-size:10px; text-decoration:underline; text-underline-offset:3px; }
+.rl-cookie-options { display:grid; gap:8px; margin-top:1rem; }
+.rl-cookie-option { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:10px 12px; border:1px solid rgba(255,255,255,.1); border-radius:10px; }
+.rl-cookie-option strong { display:block; font-size:11px; }
+.rl-cookie-option small { display:block; margin-top:3px; color:rgba(255,255,255,.55); font-size:10px; line-height:1.5; }
+.rl-cookie-option input { width:18px; height:18px; accent-color:#1e90ff; flex-shrink:0; }
+.rl-cookie-always { color:#93c5fd; font-size:10px; font-weight:800; white-space:nowrap; }
+@media (max-width: 560px) {
+  .rl-cookie-layer { padding: .65rem; }
+  .rl-cookie-card { padding: 1rem; border-radius:14px; }
+  .rl-cookie-actions { display:grid; grid-template-columns:1fr 1fr; }
+  .rl-cookie-btn.primary { grid-column:1 / -1; grid-row:1; }
+}

@@ -74,6 +74,8 @@ export default function Footer() {
               <Link href="/privacy" style={{ display: 'block', fontSize: '13px', fontWeight: 500, color: 'var(--muted)', textDecoration: 'none', marginBottom: '0.75rem' }}>Privacy</Link>
               <Link href="/terms"   style={{ display: 'block', fontSize: '13px', fontWeight: 500, color: 'var(--muted)', textDecoration: 'none', marginBottom: '0.75rem' }}>Terms</Link>
               <Link href="/refunds" style={{ display: 'block', fontSize: '13px', fontWeight: 500, color: 'var(--muted)', textDecoration: 'none', marginBottom: '0.75rem' }}>Refund Policy</Link>
+              <Link href="/cookies" style={{ display: 'block', fontSize: '13px', fontWeight: 500, color: 'var(--muted)', textDecoration: 'none', marginBottom: '0.75rem' }}>Cookie Policy</Link>
+              <button type="button" onClick={() => window.dispatchEvent(new Event('rlpk:open-cookie-settings'))} style={{ display: 'block', fontSize: '13px', fontWeight: 500, color: 'var(--muted)', background: 'none', border: 0, padding: 0, marginBottom: '0.75rem', cursor: 'pointer', textAlign: 'left' }}>Cookie settings</button>
             </div>
           </div>
         </div>

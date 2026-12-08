@@ -3,11 +3,19 @@ import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 
 const BOT_RE = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom/i;
+const CONSENT_KEY = 'rlpk_cookie_consent_v1';
+
+function hasAnalyticsConsent() {
+  try {
+    return JSON.parse(localStorage.getItem(CONSENT_KEY) || 'null')?.analytics === true;
+  } catch {
+    return false;
+  }
+}
 
 /**
- * Drop this once in RootLayout — it auto-tracks every page visit.
- * - skips admin pages and known bots / speed-test tools (they aren't real visitors)
- * - waits until the browser is idle, and only then loads Firebase, so it never delays the page
+ * First-party page-view counter. It only runs after optional analytics consent.
+ * Admin routes and known bots / speed-test tools are excluded.
  */
 export default function PageTracker() {
   const pathname = usePathname();
@@ -16,11 +24,40 @@ export default function PageTracker() {
     if (pathname.startsWith('/admin')) return undefined;
     if (navigator.webdriver || BOT_RE.test(navigator.userAgent)) return undefined;
 
-    const run  = () => import('@/lib/trackView').then(m => m.trackView(pathname));
-    const idle = typeof window.requestIdleCallback === 'function';
-    const handle = idle ? window.requestIdleCallback(run, { timeout: 4000 }) : window.setTimeout(run, 2000);
-    return () => { if (idle) window.cancelIdleCallback(handle); else window.clearTimeout(handle); };
+    let cancelled = false;
+    let scheduledHandle;
+
+    const track = () => {
+      if (cancelled || !hasAnalyticsConsent()) return;
+      import('@/lib/trackView').then(m => {
+        if (!cancelled) m.trackView(pathname);
+      });
+    };
+
+    const schedule = () => {
+      if (!hasAnalyticsConsent()) return;
+      const idle = typeof window.requestIdleCallback === 'function';
+      scheduledHandle = idle
+        ? { idle: true, id: window.requestIdleCallback(track, { timeout: 4000 }) }
+        : { idle: false, id: window.setTimeout(track, 2000) };
+    };
+
+    const onConsent = event => {
+      if (event.detail?.analytics) schedule();
+    };
+
+    schedule();
+    window.addEventListener('rlpk:consent-updated', onConsent);
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener('rlpk:consent-updated', onConsent);
+      if (scheduledHandle) {
+        if (scheduledHandle.idle) window.cancelIdleCallback(scheduledHandle.id);
+        else window.clearTimeout(scheduledHandle.id);
+      }
+    };
   }, [pathname]);
 
-  return null; // renders nothing
+  return null;
 }
