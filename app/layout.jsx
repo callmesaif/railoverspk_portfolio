@@ -52,6 +52,7 @@ export const metadata = {
     google: 'mqsYMsH-F5tYvqUvh9ZpzUa-CMe82D_BcqPTSLkvpdI',
     other: {
       'msvalidate.01': '6FEBEB611C0149E495320686D394FEFE',
+      'google-adsense-account': 'ca-pub-8566339481152239',
     },
   },
 };
