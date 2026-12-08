@@ -50,6 +50,9 @@ export const metadata = {
   // Yahan Google Site Verification add ki gayi hai
   verification: {
     google: 'mqsYMsH-F5tYvqUvh9ZpzUa-CMe82D_BcqPTSLkvpdI',
+    other: {
+      'msvalidate.01': '6FEBEB611C0149E495320686D394FEFE',
+    },
   },
 };
 
