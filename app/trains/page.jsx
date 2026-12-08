@@ -22,11 +22,7 @@ export default function TrainsPage() {
   const [search,     setSearch]     = useState('');
   const [typeFilter, setTypeFilter] = useState('All');
   const [dayFilter,  setDayFilter]  = useState('today');
-  const [mounted,    setMounted]    = useState(false);
   const [alerts,     setAlerts]     = useState([]);
-
-  // Prevent SSR mismatch
-  useEffect(() => { setMounted(true); }, []);
 
   const todayKey  = DAY_SHORT[new Date().getDay()];
   const todayName = DAY_NAMES[new Date().getDay()];
@@ -75,8 +71,6 @@ export default function TrainsPage() {
       return matchSearch && matchType && matchDay;
     });
   }, [trains, search, typeFilter, dayFilter, todayKey]);
-
-  if (!mounted) return null;
 
   return (
     <main className="rl-page-v2 page-trains" style={{ background: 'var(--bg)', color: 'var(--text)', minHeight: '100vh' }}>
@@ -168,7 +162,7 @@ export default function TrainsPage() {
 
         {/* Day filter */}
         <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '10px' }}>
-          <button onClick={() => setDayFilter('today')} style={dayFilter === 'today' ? FILTER_ACTIVE : FILTER_BTN}>
+          <button suppressHydrationWarning onClick={() => setDayFilter('today')} style={dayFilter === 'today' ? FILTER_ACTIVE : FILTER_BTN}>
             📅 Today ({todayName})
           </button>
           <button onClick={() => setDayFilter('all')} style={dayFilter === 'all' ? FILTER_ACTIVE : FILTER_BTN}>
