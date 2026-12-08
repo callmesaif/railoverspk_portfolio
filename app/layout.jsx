@@ -47,9 +47,12 @@ export const metadata = {
     images: [{ url: '/og-image.webp', width: 1200, height: 630, alt: 'RaiLoversPK' }],
     type: 'website',
   },
-  // Yahan Google Site Verification add ki gayi hai
+  // Google and Bing site verification
   verification: {
     google: 'mqsYMsH-F5tYvqUvh9ZpzUa-CMe82D_BcqPTSLkvpdI',
+    other: {
+      'msvalidate.01': '6FEBEB611C0149E495320686D394FEFE',
+    },
   },
 };
 
