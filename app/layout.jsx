@@ -7,6 +7,7 @@ import CopyProtection from '@/components/CopyProtection';
 import PageTracker from '@/components/PageTracker';
 import CookieConsent from '@/components/CookieConsent';
 import ConsentAnalytics from '@/components/ConsentAnalytics';
+import ConsentAdsense from '@/components/ConsentAdsense';
 
 
 /* Fonts live in /public/fonts. The "Fallback" faces are Arial resized to match each font's metrics,
@@ -74,6 +75,7 @@ export default function RootLayout({ children }) {
           <div style={{ flex: 1 }}>{children}</div>
           <Footer />
           <ConsentAnalytics />
+          <ConsentAdsense />
           <CookieConsent />
           <WhatsAppChat />
           <CopyProtection />

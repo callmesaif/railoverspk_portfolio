@@ -14,11 +14,11 @@ function readConsent() {
   }
 }
 
-function saveConsent(analytics) {
+function saveConsent({ analytics, marketing }) {
   const consent = {
     necessary: true,
     analytics: Boolean(analytics),
-    marketing: false,
+    marketing: Boolean(marketing),
     updatedAt: new Date().toISOString(),
     version: 1,
   };
@@ -32,12 +32,14 @@ export default function CookieConsent() {
   const [visible, setVisible] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [analytics, setAnalytics] = useState(false);
+  const [marketing, setMarketing] = useState(false);
 
   useEffect(() => {
     const saved = readConsent();
     if (saved) {
       setChoice(saved);
       setAnalytics(Boolean(saved.analytics));
+      setMarketing(Boolean(saved.marketing));
     } else {
       setVisible(true);
     }
@@ -45,6 +47,7 @@ export default function CookieConsent() {
     const openSettings = () => {
       const current = readConsent();
       setAnalytics(Boolean(current?.analytics));
+      setMarketing(Boolean(current?.marketing));
       setSettingsOpen(true);
       setVisible(true);
     };
@@ -56,6 +59,7 @@ export default function CookieConsent() {
     const saved = saveConsent(value);
     setChoice(saved);
     setAnalytics(Boolean(saved.analytics));
+    setMarketing(Boolean(saved.marketing));
     setSettingsOpen(false);
     setVisible(false);
   }
@@ -69,7 +73,7 @@ export default function CookieConsent() {
         <h2 id="rl-cookie-title">Your cookies, your choice.</h2>
         <p>
           We use essential storage to make this site work. With your permission, we also use
-          analytics to understand site performance and improve your experience. You can change
+          analytics to understand site performance, and advertising technologies to support our content. You can change
           your choice at any time.
         </p>
 
@@ -84,8 +88,8 @@ export default function CookieConsent() {
               <input type="checkbox" checked={analytics} onChange={e => setAnalytics(e.target.checked)} />
             </label>
             <div className="rl-cookie-option">
-              <div><strong>Marketing</strong><small>We do not currently use marketing or advertising cookies.</small></div>
-              <span className="rl-cookie-always">Off</span>
+              <div><strong>Marketing</strong><small>Google AdSense may use cookies or similar technologies to serve and measure ads.</small></div>
+              <input type="checkbox" checked={marketing} onChange={e => setMarketing(e.target.checked)} />
             </div>
           </div>
         )}
@@ -93,14 +97,14 @@ export default function CookieConsent() {
         <div className="rl-cookie-actions">
           {settingsOpen ? (
             <>
-              <button type="button" className="rl-cookie-btn secondary" onClick={() => finish(false)}>Reject optional</button>
-              <button type="button" className="rl-cookie-btn primary" onClick={() => finish(analytics)}>Save choices</button>
+              <button type="button" className="rl-cookie-btn secondary" onClick={() => finish({ analytics: false, marketing: false })}>Reject optional</button>
+              <button type="button" className="rl-cookie-btn primary" onClick={() => finish({ analytics, marketing })}>Save choices</button>
             </>
           ) : (
             <>
-              <button type="button" className="rl-cookie-btn secondary" onClick={() => finish(false)}>Reject optional</button>
+              <button type="button" className="rl-cookie-btn secondary" onClick={() => finish({ analytics: false, marketing: false })}>Reject optional</button>
               <button type="button" className="rl-cookie-btn secondary" onClick={() => setSettingsOpen(true)}>Customize</button>
-              <button type="button" className="rl-cookie-btn primary" onClick={() => finish(true)}>Accept all</button>
+              <button type="button" className="rl-cookie-btn primary" onClick={() => finish({ analytics: true, marketing: true })}>Accept all</button>
             </>
           )}
         </div>
