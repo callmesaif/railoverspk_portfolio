@@ -84,7 +84,7 @@ export default function CookieConsent() {
               <span className="rl-cookie-always">Always on</span>
             </div>
             <label className="rl-cookie-option">
-              <div><strong>Analytics</strong><small>Google Analytics, Vercel Speed Insights and our aggregated page-view counter.</small></div>
+              <div><strong>Analytics</strong><small>Google Analytics, Microsoft Clarity, Vercel Speed Insights and our aggregated page-view counter.</small></div>
               <input type="checkbox" checked={analytics} onChange={e => setAnalytics(e.target.checked)} />
             </label>
             <div className="rl-cookie-option">
