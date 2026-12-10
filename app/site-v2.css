@@ -225,11 +225,6 @@ html.light .rl-nav{background:color-mix(in srgb,var(--bg) 88%,transparent);box-s
 .rl-page-v2 [role="button"] {
   min-height: 44px;
 }
-.rl-page-v2 input,
-.rl-page-v2 select,
-.rl-page-v2 textarea {
-  font: inherit;
-}
 @media (max-width: 380px) {
   .rl-nav-donate,
   .rl-hamburger {
