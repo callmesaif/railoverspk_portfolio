@@ -13,7 +13,9 @@ export default function LocomotiveClient({ params }) {
 
   useEffect(() => {
     getDoc(doc(db, 'locomotives', id)).then(snap => {
-      if (snap.exists()) setLoco({ id: snap.id, ...snap.data() });
+      if (snap.exists() && snap.data().published === true) {
+        setLoco({ id: snap.id, ...snap.data() });
+      }
       setLoading(false);
     });
   }, [id]);
