@@ -281,7 +281,9 @@ export default function ReviewClient({ params }) {
 
   useEffect(() => {
     getDoc(doc(db, 'reviews', id)).then(snap => {
-      if (snap.exists()) setReview({ id: snap.id, ...snap.data() });
+      if (snap.exists() && snap.data().published === true) {
+        setReview({ id: snap.id, ...snap.data() });
+      }
       setLoading(false);
     });
   }, [id]);
