@@ -79,8 +79,11 @@ export default function BlogClient({ params }) {
     if (!slug) return;
     getDoc(doc(db, 'posts', slug))
       .then(snap => {
-        if (snap.exists()) setPost({ id: snap.id, ...snap.data() });
-        else setNotFound(true);
+        if (snap.exists() && snap.data().published === true) {
+          setPost({ id: snap.id, ...snap.data() });
+        } else {
+          setNotFound(true);
+        }
         setLoading(false);
       })
       .catch(() => { setNotFound(true); setLoading(false); });

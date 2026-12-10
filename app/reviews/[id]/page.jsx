@@ -8,60 +8,62 @@ const SITE_URL = 'https://therails.pk';
 export async function generateMetadata({ params }) {
   try {
     const { id } = await params;
-    const snap   = await getDoc(doc(db, 'reviews', id));
+    const snap = await getDoc(doc(db, 'reviews', id));
 
-    if (!snap.exists()) {
-      console.log(`[metadata] Review not found: ${id}`);
-      return { title: 'Train Review — RaiLoversPK' };
+    if (!snap.exists() || snap.data().published !== true) {
+      return {
+        title: 'Train Review — RaiLoversPK',
+        robots: { index: false, follow: true },
+      };
     }
 
-    const r    = snap.data();
-    let pub = summarizeAgg(null);
+    const review = snap.data();
+    let publicRatings = summarizeAgg(null);
     try {
-      const rs = await getDoc(doc(db, 'review_ratings', id));
-      if (rs.exists()) pub = summarizeAgg(rs.data());
+      const ratingsSnap = await getDoc(doc(db, 'review_ratings', id));
+      if (ratingsSnap.exists()) publicRatings = summarizeAgg(ratingsSnap.data());
     } catch {}
-    const overall = effectiveRating(r, pub).overall;
-    const avg     = overall ? overall.value.toFixed(1) : null;
-    const who     = overall?.source === 'public' ? ` from ${overall.count} passenger rating${overall.count === 1 ? '' : 's'}` : '';
 
-    // Cover image must be an ABSOLUTE url for previews to work (WhatsApp/FB/Google)
-    const imageUrl = r.coverImage?.startsWith('http')
-      ? r.coverImage
+    const overall = effectiveRating(review, publicRatings).overall;
+    const average = overall ? overall.value.toFixed(1) : null;
+    const ratingSource = overall?.source === 'public'
+      ? ` from ${overall.count} passenger rating${overall.count === 1 ? '' : 's'}`
+      : '';
+
+    const title = `${review.name || 'Train'} Train Review`;
+    const routeText = review.route ? ` Route: ${review.route}.` : '';
+    const ratingText = average ? ` Overall rating: ${average}/5${ratingSource}.` : '';
+    const description = `${title} and passenger scorecard.${routeText}${ratingText} Read the RaiLoversPK Pakistan Railways review.`.slice(0, 160);
+    const imageUrl = review.coverImage?.startsWith('http')
+      ? review.coverImage
       : `${SITE_URL}/og-image.webp`;
 
-    const routeText = r.route ? ` Route: ${r.route}.` : '';
-    const ratingText = avg ? ` Overall rating: ${avg}/5${who}.` : '';
-    const description = `${r.name} train review and scorecard.${routeText}${ratingText} Read the RaiLoversPK Pakistan Railways review.`.slice(0, 160);
-
     return {
-      title:       `${r.name} Train Review | RaiLoversPK`,
+      title: `${title} | RaiLoversPK`,
       description,
-      keywords: [r.name, r.route, 'Pakistan train review', 'Pakistan Railways', 'train scorecard', 'RaiLoversPK'].filter(Boolean),
+      keywords: [review.name, review.route, 'Pakistan train review', 'Pakistan Railways', 'train scorecard', 'RaiLoversPK'].filter(Boolean),
       alternates: { canonical: `${SITE_URL}/reviews/${id}` },
       openGraph: {
-        title:       `${r.name} — RaiLoversPK Scorecard`,
+        title: `${review.name || 'Train'} — RaiLoversPK Scorecard`,
         description,
-        url:         `${SITE_URL}/reviews/${id}`,
-        siteName:    'RaiLoversPK',
-        type:        'article',
-        images: [{
-          url:    imageUrl,
-          width:  1200,
-          height: 630,
-          alt:    r.name,
-        }],
+        url: `${SITE_URL}/reviews/${id}`,
+        siteName: 'RaiLoversPK',
+        type: 'article',
+        images: [{ url: imageUrl, width: 1200, height: 630, alt: review.name || 'Train review' }],
       },
       twitter: {
-        card:        'summary_large_image',
-        title:       `${r.name} — RaiLoversPK Scorecard`,
+        card: 'summary_large_image',
+        title: `${review.name || 'Train'} — RaiLoversPK Scorecard`,
         description,
-        images:      [imageUrl],
+        images: [imageUrl],
       },
     };
-  } catch (err) {
-    console.error('[metadata] Failed to fetch review for metadata:', err);
-    return { title: 'Train Review — RaiLoversPK' };
+  } catch (error) {
+    console.error('[metadata] Review metadata fetch failed:', error);
+    return {
+      title: 'Train Review — RaiLoversPK',
+      robots: { index: false, follow: true },
+    };
   }
 }
 

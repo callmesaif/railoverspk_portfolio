@@ -22,7 +22,9 @@ export default function TrainClient({ params }) {
 
   useEffect(() => {
     getDoc(doc(db, 'trains', id)).then(snap => {
-      if (snap.exists()) setTrain({ id: snap.id, ...snap.data() });
+      if (snap.exists() && snap.data().published === true) {
+        setTrain({ id: snap.id, ...snap.data() });
+      }
       setLoading(false);
     });
   }, [id]);

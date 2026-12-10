@@ -7,22 +7,52 @@ const SITE_URL = 'https://therails.pk';
 export async function generateMetadata({ params }) {
   try {
     const { id } = await params;
-    const snap   = await getDoc(doc(db, 'trains', id));
+    const snap = await getDoc(doc(db, 'trains', id));
+
     if (snap.exists()) {
-      const t = snap.data();
-      const desc = `${t.name} train — ${t.origin} to ${t.destination}. ${t.frequency || ''} service. Check timings, stops, and fares on RaiLoversPK.`;
+      const train = snap.data();
+      if (train.published !== true) {
+        return {
+          title: 'Train Schedule — RaiLoversPK',
+          robots: { index: false, follow: true },
+        };
+      }
+
+      const title = train.name || 'Pakistan Railways Train';
+      const route = [train.origin, train.destination].filter(Boolean).join(' to ');
+      const description = `${title} train${route ? ` — ${route}` : ''}. ${train.frequency || ''} Check route, timings, stops and fares on RaiLoversPK.`.replace(/\s+/g, ' ').trim().slice(0, 160);
+      const imageUrl = train.coverImage?.startsWith('http')
+        ? train.coverImage
+        : `${SITE_URL}/og-image.webp`;
+
       return {
-        title: `${t.name} — Train Schedule | RaiLoversPK`,
-        description: desc,
+        title: `${title} Train Schedule | RaiLoversPK`,
+        description,
+        alternates: { canonical: `${SITE_URL}/trains/${id}` },
         openGraph: {
-          title: `${t.name} — RaiLoversPK`,
-          description: desc,
-          images: t.coverImage ? [{ url: t.coverImage }] : [],
+          title: `${title} — RaiLoversPK`,
+          description,
+          url: `${SITE_URL}/trains/${id}`,
+          siteName: 'RaiLoversPK',
+          type: 'article',
+          images: [{ url: imageUrl, width: 1200, height: 630, alt: title }],
+        },
+        twitter: {
+          card: 'summary_large_image',
+          title: `${title} — RaiLoversPK`,
+          description,
+          images: [imageUrl],
         },
       };
     }
-  } catch {}
-  return { title: 'Train Schedule — RaiLoversPK' };
+  } catch (error) {
+    console.error('[metadata] Train metadata fetch failed:', error);
+  }
+
+  return {
+    title: 'Train Schedule — RaiLoversPK',
+    robots: { index: false, follow: true },
+  };
 }
 
 export default function TrainDetailPage({ params }) {
