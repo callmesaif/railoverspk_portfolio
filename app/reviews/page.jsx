@@ -81,9 +81,13 @@ export default function ReviewsPage() {
         </h1>
       </div>
 
-      {/* Leaderboard section */}
-      {!loading && reviews.length > 0 && (
-        <div className="container" style={{ padding: '0 2.5rem 3rem' }}>
+      {/* Leaderboard section — reserve its space while Firestore data loads to reduce CLS. */}
+      {(loading || reviews.length > 0) && (
+        <div className="container" style={{ padding: '0 2.5rem 3rem', minHeight: loading ? '360px' : undefined }}>
+          {loading ? (
+            <div aria-hidden="true" style={{ minHeight: '300px', borderRadius: '24px', background: 'var(--bg2)', border: '1px solid var(--border)', opacity: 0.55 }} />
+          ) : (
+          <>
           <div style={{
             display: 'flex', alignItems: 'center', justifyContent: 'space-between',
             marginBottom: '1.25rem', cursor: 'pointer', flexWrap: 'wrap', gap: '10px',
@@ -103,6 +107,8 @@ export default function ReviewsPage() {
               <TrainLeaderboard reviews={reviews} limit={10} />
             </div>
           )}
+          </>
+          )}
         </div>
       )}
 
@@ -121,7 +127,7 @@ export default function ReviewsPage() {
           {routes.map(r => (
             <button key={r} onClick={() => setActiveRoute(r)} style={{
               fontSize: '10px', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase',
-              padding: '7px 16px', borderRadius: '100px', cursor: 'pointer', border: 'none',
+              padding: '10px 16px', minHeight: '44px', borderRadius: '100px', cursor: 'pointer', border: 'none',
               background: activeRoute === r ? 'var(--accent)' : 'var(--bg2)',
               color: activeRoute === r ? '#fff' : 'var(--muted)',
               outline: activeRoute === r ? 'none' : '1px solid var(--border2)',
@@ -216,6 +222,6 @@ export default function ReviewsPage() {
 
 const SEARCH_WRAP  = { display: 'flex', alignItems: 'center', gap: '12px', background: 'var(--bg2)', border: '1px solid var(--border2)', borderRadius: '100px', padding: '13px 20px', maxWidth: '520px' };
 const SEARCH_INPUT = { background: 'none', border: 'none', outline: 'none', color: 'var(--text)', fontFamily: "'Inter', sans-serif", fontSize: '14px', fontWeight: 500, flex: 1 };
-const CLEAR_BTN    = { background: 'none', border: 'none', color: 'var(--muted)', cursor: 'pointer', fontSize: '13px' };
+const CLEAR_BTN    = { background: 'none', border: 'none', color: 'var(--muted)', cursor: 'pointer', fontSize: '13px', minWidth: '44px', minHeight: '44px', display: 'grid', placeItems: 'center' };
 const CARD         = { background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: '20px', overflow: 'hidden', display: 'flex', flexDirection: 'column', textDecoration: 'none', color: 'var(--text)', transition: 'transform 0.25s, border-color 0.25s' };
 const EMPTY        = { padding: '5rem 2rem', textAlign: 'center', fontSize: '14px', color: 'var(--muted)', fontWeight: 600, border: '1px dashed var(--border2)', borderRadius: '20px' };

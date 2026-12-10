@@ -49,7 +49,7 @@ export default function TrainLeaderboard({ reviews = [], limit = 10, compact = f
             onClick={() => setActiveCat(key)}
             style={{
               fontSize: '10px', fontWeight: 900, letterSpacing: '0.1em', textTransform: 'uppercase',
-              padding: '8px 14px', borderRadius: '100px', cursor: 'pointer', border: 'none',
+              padding: '10px 14px', minHeight: '44px', borderRadius: '100px', cursor: 'pointer', border: 'none',
               background: activeCat === key ? 'var(--accent)' : 'var(--bg2)',
               color: activeCat === key ? '#fff' : 'var(--muted)',
               outline: activeCat === key ? 'none' : '1px solid var(--border2)',
