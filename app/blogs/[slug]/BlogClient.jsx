@@ -68,7 +68,7 @@ function getYouTubeId(url) {
   return long ? long[1] : null;
 }
 
-export default function BlogClient({ params }) {
+export default function BlogClient({ params, initialTitle = '' }) {
   const { slug }        = use(params);
   const [post, setPost] = useState(null);
   const [loading, setLoading]   = useState(true);
@@ -92,6 +92,9 @@ export default function BlogClient({ params }) {
   if (loading) return (
     <main style={{ background: 'var(--bg)', minHeight: '100vh' }}>
       <Nav />
+      <article style={{ maxWidth: '780px', margin: '0 auto', padding: '3rem 1.5rem 1rem' }}>
+        {initialTitle && <h1 className="font-display" style={{ fontSize: 'clamp(2rem, 6vw, 4rem)', lineHeight: 0.95, textTransform: 'uppercase', marginBottom: '1.25rem' }}>{initialTitle}</h1>}
+      </article>
       <div style={LOADING}>
         <div style={{ width: '40px', height: '40px', border: '3px solid var(--border2)', borderTopColor: 'var(--accent)', borderRadius: '50%', animation: 'spin 0.8s linear infinite', margin: '0 auto 1rem' }} />
         Loading post…

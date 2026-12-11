@@ -31,15 +31,16 @@ export async function generateMetadata({ params }) {
       : '';
 
     const title = `${review.name || 'Train'} Train Review`;
+    const seoTitle = `${title.slice(0, 42).trim()} | RaiLoversPK`;
     const routeText = review.route ? ` Route: ${review.route}.` : '';
     const ratingText = average ? ` Overall rating: ${average}/5${ratingSource}.` : '';
-    const description = `${title} and passenger scorecard.${routeText}${ratingText} Read the RaiLoversPK Pakistan Railways review.`.slice(0, 160);
+    const description = `${title} and passenger scorecard.${routeText}${ratingText} Read the RaiLoversPK Pakistan Railways review.`.slice(0, 150);
     const imageUrl = review.coverImage?.startsWith('http')
       ? review.coverImage
       : `${SITE_URL}/og-image.webp`;
 
     return {
-      title: `${title} | RaiLoversPK`,
+      title: seoTitle,
       description,
       keywords: [review.name, review.route, 'Pakistan train review', 'Pakistan Railways', 'train scorecard', 'RaiLoversPK'].filter(Boolean),
       alternates: { canonical: `${SITE_URL}/reviews/${id}` },
@@ -67,6 +68,17 @@ export async function generateMetadata({ params }) {
   }
 }
 
-export default function ReviewDetailPage({ params }) {
-  return <ReviewClient params={params} />;
+export default async function ReviewDetailPage({ params }) {
+  let initialTitle = '';
+  try {
+    const { id } = await params;
+    const snap = await getDoc(doc(db, 'reviews', id));
+    if (snap.exists() && snap.data().published === true) {
+      initialTitle = snap.data().name || 'Train Review';
+    }
+  } catch (error) {
+    console.error('[seo] Review heading fetch failed:', error);
+  }
+
+  return <ReviewClient params={params} initialTitle={initialTitle} />;
 }
