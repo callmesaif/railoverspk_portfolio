@@ -15,7 +15,7 @@ const STATUS_CONFIG = {
 const DAY_SHORT  = ['sun','mon','tue','wed','thu','fri','sat'];
 const DAY_LABELS = { mon:'Mon', tue:'Tue', wed:'Wed', thu:'Thu', fri:'Fri', sat:'Sat', sun:'Sun' };
 
-export default function TrainClient({ params }) {
+export default function TrainClient({ params, initialTitle = '' }) {
   const { id }             = use(params);
   const [train, setTrain]  = useState(null);
   const [loading, setLoading] = useState(true);
@@ -32,6 +32,9 @@ export default function TrainClient({ params }) {
   if (loading) return (
     <main style={{ background: 'var(--bg)', minHeight: '100vh' }}>
       <Nav />
+      <div style={{ maxWidth: '900px', margin: '0 auto', padding: '3rem 1.5rem 1rem' }}>
+        {initialTitle && <h1 className="font-display" style={{ fontSize: 'clamp(2rem,7vw,5rem)', lineHeight: 0.9, textTransform: 'uppercase' }}>{initialTitle}</h1>}
+      </div>
       <div style={LOADING}>
         <div style={{ width: '40px', height: '40px', border: '3px solid var(--border2)', borderTopColor: 'var(--accent)', borderRadius: '50%', animation: 'spin 0.8s linear infinite', margin: '0 auto 1rem' }} />
         Loading train info…
