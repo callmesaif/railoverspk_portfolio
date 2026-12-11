@@ -66,6 +66,17 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default function BlogPostPage({ params }) {
-  return <BlogClient params={params} />;
+export default async function BlogPostPage({ params }) {
+  let initialTitle = '';
+  try {
+    const { slug } = await params;
+    const snap = await getDoc(doc(db, 'posts', slug));
+    if (snap.exists() && snap.data().published === true) {
+      initialTitle = snap.data().title || 'Railway Story';
+    }
+  } catch (error) {
+    console.error('[seo] Blog heading fetch failed:', error);
+  }
+
+  return <BlogClient params={params} initialTitle={initialTitle} />;
 }
