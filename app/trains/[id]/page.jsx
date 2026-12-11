@@ -19,14 +19,15 @@ export async function generateMetadata({ params }) {
       }
 
       const title = train.name || 'Pakistan Railways Train';
+      const seoTitle = `${title.slice(0, 34).trim()} Train | RaiLoversPK`;
       const route = [train.origin, train.destination].filter(Boolean).join(' to ');
-      const description = `${title} train${route ? ` — ${route}` : ''}. ${train.frequency || ''} Check route, timings, stops and fares on RaiLoversPK.`.replace(/\s+/g, ' ').trim().slice(0, 160);
+      const description = `${title} train${route ? ` — ${route}` : ''}. ${train.frequency || ''} Check route, timings, stops and fares on RaiLoversPK.`.replace(/\s+/g, ' ').trim().slice(0, 150);
       const imageUrl = train.coverImage?.startsWith('http')
         ? train.coverImage
         : `${SITE_URL}/og-image.webp`;
 
       return {
-        title: `${title} Train Schedule | RaiLoversPK`,
+        title: seoTitle,
         description,
         alternates: { canonical: `${SITE_URL}/trains/${id}` },
         openGraph: {
