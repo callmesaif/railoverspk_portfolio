@@ -19,14 +19,15 @@ export async function generateMetadata({ params }) {
       }
 
       const title = train.name || 'Pakistan Railways Train';
+      const seoTitle = `${title.slice(0, 34).trim()} Train | RaiLoversPK`;
       const route = [train.origin, train.destination].filter(Boolean).join(' to ');
-      const description = `${title} train${route ? ` — ${route}` : ''}. ${train.frequency || ''} Check route, timings, stops and fares on RaiLoversPK.`.replace(/\s+/g, ' ').trim().slice(0, 160);
+      const description = `${title} train${route ? ` — ${route}` : ''}. ${train.frequency || ''} Check route, timings, stops and fares on RaiLoversPK.`.replace(/\s+/g, ' ').trim().slice(0, 150);
       const imageUrl = train.coverImage?.startsWith('http')
         ? train.coverImage
         : `${SITE_URL}/og-image.webp`;
 
       return {
-        title: `${title} Train Schedule | RaiLoversPK`,
+        title: seoTitle,
         description,
         alternates: { canonical: `${SITE_URL}/trains/${id}` },
         openGraph: {
@@ -55,6 +56,17 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default function TrainDetailPage({ params }) {
-  return <TrainClient params={params} />;
+export default async function TrainDetailPage({ params }) {
+  let initialTitle = '';
+  try {
+    const { id } = await params;
+    const snap = await getDoc(doc(db, 'trains', id));
+    if (snap.exists() && snap.data().published === true) {
+      initialTitle = snap.data().name || 'Pakistan Railways Train';
+    }
+  } catch (error) {
+    console.error('[seo] Train heading fetch failed:', error);
+  }
+
+  return <TrainClient params={params} initialTitle={initialTitle} />;
 }

@@ -19,6 +19,7 @@ export async function generateMetadata({ params }) {
       }
 
       const name = locomotive.name || 'Pakistan Railway Locomotive';
+      const seoTitle = `${name.slice(0, 32).trim()} Locomotive | RaiLoversPK`;
       const imageUrl = locomotive.coverImage?.startsWith('http')
         ? locomotive.coverImage
         : `${SITE_URL}/og-image.webp`;
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }) {
       const description = `${name} — ${locomotive.model || 'Pakistan railway locomotive'}${locomotive.manufacturer ? ` by ${locomotive.manufacturer}` : ''}. ${statusText} Pakistan Railways. Explore its profile on RaiLoversPK.`.slice(0, 160);
 
       return {
-        title: `${name} Locomotive Profile | RaiLoversPK`,
+        title: seoTitle,
         description,
         keywords: [name, locomotive.model, locomotive.manufacturer, 'Pakistan Railways locomotive', 'locomotive specifications', 'RaiLoversPK'].filter(Boolean),
         alternates: { canonical: `${SITE_URL}/locomotives/${id}` },
@@ -60,6 +61,17 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default function LocomotiveDetailPage({ params }) {
-  return <LocomotiveClient params={params} />;
+export default async function LocomotiveDetailPage({ params }) {
+  let initialTitle = '';
+  try {
+    const { id } = await params;
+    const snap = await getDoc(doc(db, 'locomotives', id));
+    if (snap.exists() && snap.data().published === true) {
+      initialTitle = snap.data().name || 'Pakistan Railway Locomotive';
+    }
+  } catch (error) {
+    console.error('[seo] Locomotive heading fetch failed:', error);
+  }
+
+  return <LocomotiveClient params={params} initialTitle={initialTitle} />;
 }
