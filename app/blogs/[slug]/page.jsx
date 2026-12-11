@@ -30,6 +30,7 @@ export async function generateMetadata({ params }) {
       }
 
       const title = post.title || 'Railway Story';
+      const seoTitle = `${title.slice(0, 42).trim()} | RaiLoversPK`;
       const description = (plainText(post.content).slice(0, 155) ||
         'Read this railway story on RaiLoversPK.') ;
       const imageUrl = post.coverImage?.startsWith('http')
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }) {
         : `${SITE_URL}/og-image.webp`;
 
       return {
-        title: `${title} | RaiLoversPK`,
+        title: seoTitle,
         description,
         alternates: { canonical: `${SITE_URL}/blogs/${slug}` },
         openGraph: {
