@@ -67,6 +67,17 @@ export async function generateMetadata({ params }) {
   }
 }
 
-export default function ReviewDetailPage({ params }) {
-  return <ReviewClient params={params} />;
+export default async function ReviewDetailPage({ params }) {
+  let initialTitle = '';
+  try {
+    const { id } = await params;
+    const snap = await getDoc(doc(db, 'reviews', id));
+    if (snap.exists() && snap.data().published === true) {
+      initialTitle = snap.data().name || 'Train Review';
+    }
+  } catch (error) {
+    console.error('[seo] Review heading fetch failed:', error);
+  }
+
+  return <ReviewClient params={params} initialTitle={initialTitle} />;
 }
