@@ -60,6 +60,17 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default function LocomotiveDetailPage({ params }) {
-  return <LocomotiveClient params={params} />;
+export default async function LocomotiveDetailPage({ params }) {
+  let initialTitle = '';
+  try {
+    const { id } = await params;
+    const snap = await getDoc(doc(db, 'locomotives', id));
+    if (snap.exists() && snap.data().published === true) {
+      initialTitle = snap.data().name || 'Pakistan Railway Locomotive';
+    }
+  } catch (error) {
+    console.error('[seo] Locomotive heading fetch failed:', error);
+  }
+
+  return <LocomotiveClient params={params} initialTitle={initialTitle} />;
 }
