@@ -268,7 +268,7 @@ function CommentsSection({ reviewId }) {
   );
 }
 
-export default function ReviewClient({ params }) {
+export default function ReviewClient({ params, initialTitle = '' }) {
   const { id }              = use(params);
   const [review, setReview] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -328,6 +328,9 @@ export default function ReviewClient({ params }) {
   if (loading) return (
     <main style={{ background: 'var(--bg)', minHeight: '100vh' }}>
       <Nav />
+      <div style={{ maxWidth: '900px', margin: '0 auto', padding: '3rem 1.5rem 1rem' }}>
+        {initialTitle && <h1 className="font-display" style={{ fontSize: 'clamp(2rem, 7vw, 5rem)', lineHeight: 0.9, textTransform: 'uppercase' }}>{initialTitle}</h1>}
+      </div>
       <div style={LOADING}>
         <div style={{ width: '40px', height: '40px', border: '3px solid var(--border2)', borderTopColor: 'var(--accent)', borderRadius: '50%', animation: 'spin 0.8s linear infinite', margin: '0 auto 1rem' }} />
         Loading scorecard…
