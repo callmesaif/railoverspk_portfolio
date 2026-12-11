@@ -6,7 +6,7 @@ import ShareButton from '@/components/ShareButton';
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 
-export default function LocomotiveClient({ params }) {
+export default function LocomotiveClient({ params, initialTitle = '' }) {
   const { id }           = use(params);
   const [loco, setLoco]  = useState(null);
   const [loading, setLoading] = useState(true);
@@ -22,7 +22,9 @@ export default function LocomotiveClient({ params }) {
 
   if (loading) return (
     <main style={{ background: 'var(--bg)', minHeight: '100vh' }}>
-      <Nav /><div style={LOADING}>Loading locomotive…</div>
+      <Nav />
+      {initialTitle && <div className="container" style={{ maxWidth: '780px', margin: '0 auto', padding: '3rem 1.5rem 1rem' }}><h1 className="font-display" style={{ fontSize: 'clamp(2.5rem,7vw,5rem)', lineHeight: 0.9, textTransform: 'uppercase' }}>{initialTitle}</h1></div>}
+      <div style={LOADING}>Loading locomotive…</div>
     </main>
   );
 
