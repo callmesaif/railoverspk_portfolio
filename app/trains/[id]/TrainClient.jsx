@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Nav from '@/components/Nav';
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
+import { formatTime12 } from '@/lib/timeFormat';
 
 const STATUS_CONFIG = {
   operational: { label: 'Operational', color: '#3fca7a', icon: '🟢' },
@@ -96,7 +97,7 @@ export default function TrainClient({ params, initialTitle = '' }) {
             <div style={{ textAlign: 'center' }}>
               <div style={{ fontSize: '11px', color: 'var(--muted)', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>From</div>
               <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--text)' }}>{train.origin}</div>
-              {train.stops?.[0]?.departure && <div style={{ fontSize: '13px', color: 'var(--accent)', fontWeight: 700 }}>🕐 {train.stops[0].departure}</div>}
+              {train.stops?.[0]?.departure && <div style={{ fontSize: '13px', color: 'var(--accent)', fontWeight: 700 }}>🕐 {formatTime12(train.stops[0].departure)}</div>}
             </div>
             <div style={{ flex: 1, height: '2px', background: 'var(--accent)', borderRadius: '1px', minWidth: '40px', position: 'relative' }}>
               <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', background: 'var(--bg2)', padding: '0 8px', fontSize: '16px' }}>🚆</div>
@@ -104,7 +105,7 @@ export default function TrainClient({ params, initialTitle = '' }) {
             <div style={{ textAlign: 'center' }}>
               <div style={{ fontSize: '11px', color: 'var(--muted)', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>To</div>
               <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--text)' }}>{train.destination}</div>
-              {train.stops?.[train.stops.length - 1]?.arrival && <div style={{ fontSize: '13px', color: 'var(--accent)', fontWeight: 700 }}>🏁 {train.stops[train.stops.length - 1].arrival}</div>}
+              {train.stops?.[train.stops.length - 1]?.arrival && <div style={{ fontSize: '13px', color: 'var(--accent)', fontWeight: 700 }}>🏁 {formatTime12(train.stops[train.stops.length - 1].arrival)}</div>}
             </div>
           </div>
           <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', paddingTop: '1rem', borderTop: '1px solid var(--border)' }}>
@@ -143,7 +144,7 @@ export default function TrainClient({ params, initialTitle = '' }) {
         {/* Stops Timeline */}
         {train.stops?.length > 0 && (
           <>
-            <div style={SEC_LABEL}>Station Timings</div>
+            <div style={SEC_LABEL}>Station Timings <span style={{ fontSize: '10px', fontWeight: 500, letterSpacing: 'normal', textTransform: 'none', color: 'var(--muted)', marginLeft: '8px' }}>All times in 12-hour format</span></div>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: '20px', padding: '1.25rem', marginBottom: '2rem' }}>
               {/* Table header */}
               <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 60px', gap: '8px', padding: '0 8px 10px', borderBottom: '1px solid var(--border)', marginBottom: '8px' }}>
@@ -172,10 +173,10 @@ export default function TrainClient({ params, initialTitle = '' }) {
                       </span>
                     </div>
                     <div style={{ fontSize: '13px', fontWeight: 600, color: stop.arrival && stop.arrival !== '--' ? 'var(--text)' : 'var(--muted)' }}>
-                      {stop.arrival || '--'}
+                      {formatTime12(stop.arrival)}
                     </div>
                     <div style={{ fontSize: '13px', fontWeight: 600, color: stop.departure && stop.departure !== '--' ? 'var(--accent)' : 'var(--muted)' }}>
-                      {stop.departure || '--'}
+                      {formatTime12(stop.departure)}
                     </div>
                     <div style={{ fontSize: '12px', color: 'var(--muted)', fontWeight: 600 }}>
                       Day {stop.day || 1}
