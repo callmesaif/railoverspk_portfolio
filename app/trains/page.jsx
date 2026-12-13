@@ -5,6 +5,7 @@ import Nav from '@/components/Nav';
 import OptimizedImage from '@/components/OptimizedImage';
 import { collection, query, where, onSnapshot, orderBy } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
+import { formatTime12 } from '@/lib/timeFormat';
 
 const STATUS_CONFIG = {
   operational: { label: 'Operational', color: '#3fca7a', icon: '🟢' },
@@ -247,8 +248,8 @@ export default function TrainsPage() {
                     </div>
 
                     <div style={{ display: 'flex', gap: '12px', fontSize: '11px', color: 'var(--muted)', flexWrap: 'wrap' }}>
-                      {firstStop?.departure && <span>🕐 Departs: <strong style={{ color: 'var(--text)' }}>{firstStop.departure}</strong></span>}
-                      {lastStop?.arrival   && <span>🏁 Arrives: <strong style={{ color: 'var(--text)' }}>{lastStop.arrival}</strong></span>}
+                      {firstStop?.departure && <span>🕐 Departs: <strong style={{ color: 'var(--text)' }}>{formatTime12(firstStop.departure)}</strong></span>}
+                      {lastStop?.arrival   && <span>🏁 Arrives: <strong style={{ color: 'var(--text)' }}>{formatTime12(lastStop.arrival)}</strong></span>}
                       {train.totalDuration && <span>⏱ {train.totalDuration}</span>}
                       {train.totalDistance && <span>📍 {train.totalDistance}</span>}
                       {train.frequency     && <span>🔄 {train.frequency}</span>}
