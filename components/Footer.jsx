@@ -50,6 +50,10 @@ export default function Footer() {
                   onMouseLeave={e => { e.currentTarget.style.color = 'var(--muted)'; e.currentTarget.style.borderColor = 'var(--border2)'; e.currentTarget.style.background = 'transparent'; }}
                 >{icon}</a>
               ))}
+              <a href="https://whatsapp.com/channel/0029VbDjTc17YSd5HM7rzp1M" target="_blank" rel="noopener noreferrer"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginTop: '8px', padding: '9px 13px', borderRadius: '999px', background: 'rgba(37,211,102,.12)', border: '1px solid rgba(37,211,102,.3)', color: '#25D366', fontSize: '11px', fontWeight: 800, textDecoration: 'none' }}>
+                <span aria-hidden="true">◉</span> Join WhatsApp Channel ↗
+              </a>
             </div>
           </div>
 
