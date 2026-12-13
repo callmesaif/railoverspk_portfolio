@@ -39,6 +39,7 @@ const NAV = [
   { href: '/admin/trains',      label: 'Trains',      icon: 'train' },
   { href: '/admin/locomotives', label: 'Locomotives', icon: 'loco'  },
   { href: '/admin/comments',    label: 'Comments',    icon: 'chat'  },
+  { href: '/admin/whatsapp',    label: 'WhatsApp Hub', icon: 'chat'  },
   { href: '/admin/reports',     label: 'Alerts',      icon: 'bell'  },
   { href: '/admin/donations',   label: 'Donations',   icon: 'heart' },
 ];
