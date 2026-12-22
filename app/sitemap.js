@@ -8,6 +8,7 @@ const STATIC_PAGES = [
   { url: '/trains',      priority: 0.9, changefreq: 'daily'   },
   { url: '/reviews',     priority: 0.9, changefreq: 'daily'   },
   { url: '/blogs',       priority: 0.9, changefreq: 'daily'   },
+  { url: '/blogs/karakoram-express-prime-rail-review', priority: 0.85, changefreq: 'monthly' },
   { url: '/locomotives', priority: 0.7, changefreq: 'weekly'  },
   { url: '/contact',     priority: 0.6, changefreq: 'yearly'  },
   { url: '/donate',      priority: 0.5, changefreq: 'monthly' },
