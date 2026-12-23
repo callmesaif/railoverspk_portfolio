@@ -84,6 +84,18 @@ export default function BlogPage() {
         </div>
       </div>
 
+      <div className="container" style={{ padding: '0 2.5rem 1.5rem' }}>
+        <Link href="/blogs/karakoram-express-prime-rail-review" style={FEATURED_REVIEW}>
+          <div style={{ minWidth: 0 }}>
+            <span style={FEATURED_LABEL}>FEATURED · FIRST-HAND REVIEW</span>
+            <h2 style={FEATURED_TITLE}>New Karakoram Express: Karachi to Lahore on Prime Rail</h2>
+            <p style={FEATURED_COPY}>A detailed journey report covering the Business Class coach, onboard meal, washroom condition, route observations and disruption recorded in our video.</p>
+            <span style={READ_MORE}>Read the full journey review →</span>
+          </div>
+          <span aria-hidden="true" style={{ fontSize: 44, flexShrink: 0 }}>🚆</span>
+        </Link>
+      </div>
+
       {/* ── Content ──────────────────────────────── */}
       <div className="container" style={{ padding: '0 2.5rem 5rem' }}>
 
@@ -218,3 +230,7 @@ const CARD_EXCERPT = { fontSize: '12px', color: 'var(--muted)', lineHeight: 1.65
 const CARD_META    = { fontSize: '10px', color: 'var(--muted2)', fontWeight: 600, letterSpacing: '0.08em' };
 const CARD_VIDEO_DOT = { position: 'absolute', top: '10px', right: '10px', fontSize: '9px', fontWeight: 900, letterSpacing: '0.14em', textTransform: 'uppercase', background: 'rgba(239,68,68,0.85)', color: '#fff', padding: '4px 10px', borderRadius: '100px' };
 const EMPTY        = { padding: '5rem 2rem', textAlign: 'center', fontSize: '14px', color: 'var(--muted)', fontWeight: 600, border: '1px dashed var(--border2)', borderRadius: '20px' };
+const FEATURED_REVIEW = { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24, padding: '24px 28px', borderRadius: 20, border: '1px solid var(--accent-border)', background: 'linear-gradient(120deg,var(--bg2),var(--bg3))', color: 'var(--text)', textDecoration: 'none' };
+const FEATURED_LABEL = { display: 'block', color: 'var(--accent)', fontSize: 10, fontWeight: 900, letterSpacing: '.15em', marginBottom: 10 };
+const FEATURED_TITLE = { fontSize: 'clamp(1.35rem,3vw,2rem)', lineHeight: 1.15, margin: '0 0 8px', fontWeight: 800 };
+const FEATURED_COPY = { color: 'var(--muted)', fontSize: 13, lineHeight: 1.7, maxWidth: 720, margin: '0 0 12px' };
