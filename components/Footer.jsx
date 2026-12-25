@@ -50,11 +50,20 @@ export default function Footer() {
                   onMouseLeave={e => { e.currentTarget.style.color = 'var(--muted)'; e.currentTarget.style.borderColor = 'var(--border2)'; e.currentTarget.style.background = 'transparent'; }}
                 >{icon}</a>
               ))}
-              <a href="https://whatsapp.com/channel/0029VbDjTc17YSd5HM7rzp1M" target="_blank" rel="noopener noreferrer"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginTop: '8px', padding: '9px 13px', borderRadius: '999px', background: 'rgba(37,211,102,.12)', border: '1px solid rgba(37,211,102,.3)', color: '#25D366', fontSize: '11px', fontWeight: 800, textDecoration: 'none' }}>
-                <span aria-hidden="true">◉</span> Join WhatsApp Channel ↗
-              </a>
+
             </div>
+            <a className="rl-footer-whatsapp" href="https://whatsapp.com/channel/0029VbDjTc17YSd5HM7rzp1M" target="_blank" rel="noopener noreferrer" aria-label="Join the RaiLoversPK WhatsApp Channel">
+              <span className="rl-footer-whatsapp-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="22" height="22" fill="currentColor">
+                  <path d="M16.04 3C8.88 3 3.05 8.82 3.05 15.98c0 2.28.6 4.5 1.74 6.47L3 29l6.72-1.76a13 13 0 0 0 6.32 1.62h.01c7.16 0 12.99-5.82 12.99-12.98A12.9 12.9 0 0 0 25.24 6.7 12.9 12.9 0 0 0 16.04 3Zm0 23.66h-.01a10.8 10.8 0 0 1-5.5-1.5l-.4-.24-3.99 1.05 1.07-3.89-.26-.4a10.76 10.76 0 1 1 9.09 4.98Zm5.9-8.07c-.32-.16-1.88-.93-2.17-1.03-.29-.1-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.6-.95-.85-1.6-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.08-1.11 2.64s1.14 3.06 1.3 3.27c.16.21 2.23 3.4 5.4 4.77.75.32 1.34.52 1.8.66.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.26-.74.26-1.37.18-1.51-.08-.13-.29-.21-.61-.37Z"/>
+                </svg>
+              </span>
+              <span className="rl-footer-whatsapp-copy">
+                <strong>Join our WhatsApp Channel</strong>
+                <small>Railway updates, stories &amp; videos</small>
+              </span>
+              <span className="rl-footer-whatsapp-arrow" aria-hidden="true">↗</span>
+            </a>
           </div>
 
           <div className="rl-footer-nav-cols">
